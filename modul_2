@@ -1,0 +1,44 @@
+create database siakad;
+change siakad;
+
+create table dosen (
+id_dosen INT AUTO_RECUIREMENT PRIMARY KEY,
+nama_dosen VARCHAR(100) NOT NULL,
+nidn VARCHAR(30) UNIQUE NOT NULL,
+email VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE mata_kuliah (
+kode_mata_kuliah VARCHAR(10) PRIMARY KEY,
+nama_mata_kuliah VARCHAR(100),
+sks INT,
+semester INT
+);
+
+CREATE TABLE distribusi_mk (
+id_dosen INT,
+kode_mata_kuliah VARCHAR(10),
+tahun_ajar VARCHAR(20),
+FOREIGN KEY (id_dosen) REFERENCES dosen(id_dosen),
+FOREIGN KEY (kode_mata_kuliah) REFERENCES mata_kuliah(kode_mata_kuliah
+);
+
+INSERT INTO dosen(nama_dosen, nidn, email) VALUES
+
+INSERT INTO mata_kuliah(kode_mata_kuliah, nama_mata_kuliah, sks, semester) VALUES
+
+INSERT INFO distribusi_mk(id_dosen, kode_mata_kuliah, tahun_ajar, kelas) VALUES
+
+SELECT d.id_dosen, mk.kode_mata_kuliah, mk.nama_mata_kuliah, dm.tahun_ajar, dm.kelas FROM dosen d
+INNER JOIN distribusi_mk dm ON d.id_dosen = dm.id_dosen
+INNER JOIN mata_kuliah mk ON dm.kode_mata_kuliah = mk.kode_mata_kuliah;
+
+SELECT
+d.nama_dosen, mk.nama_mata_kuliah AS mata_kuliah_diampu, dm.tahun_ajar, dm.kelas FROM dosen d
+LEFT JOIN distribusi_mk dm ON d.id_dosen = dm.id_dosen
+LEFT JOIN mata_kuliah mk ON dm.kode_mata_kuliah = mk.kode_mata_kuliah;
+
+SELECT
+mk.kode_mata_kuliah, mk.nama_mata_kuliah, d.nama_dosen AS dosen_pengampu, dm.tahun_ajar, dm.kelas FROM distribusi_mk dm 
+RIGHT JOIN mata_kuliah mK ON dm.kode_mata_kuliah = mk.kode_mata-kuliah
+RIGHT JOIN dosen d ON dm.id_dosen = d.id_dosen;
